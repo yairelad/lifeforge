@@ -11,4 +11,4 @@ RUN cd /tmp && F=$(npm pack @img/sharp-linux-x64@0.33.5 --silent) && D=/lifeforg
 ENV NODE_ENV=production
 EXPOSE 3636
 WORKDIR /lifeforge/apps/api
-CMD ["node", "dist/server.js"]
+CMD ["sh", "-c", "cd /lifeforge && pnpm db:push; cd /lifeforge/apps/api && exec node dist/server.js"]
