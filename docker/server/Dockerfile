@@ -7,6 +7,7 @@ COPY . .
 RUN pnpm install --frozen-lockfile
 RUN cd /lifeforge/apps/api && pnpm run build
 RUN mkdir -p /lifeforge/modules
+RUN uname -m; find /lifeforge/node_modules/.pnpm -maxdepth 1 \( -iname '*sharp*' -o -iname '*libvips*' \) | cut -c1-200; true
 ENV NODE_ENV=production
 EXPOSE 3636
 WORKDIR /lifeforge/apps/api
