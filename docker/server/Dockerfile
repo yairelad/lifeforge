@@ -7,7 +7,7 @@ COPY . .
 RUN pnpm install --frozen-lockfile
 RUN cd /lifeforge/apps/api && pnpm run build
 RUN mkdir -p /lifeforge/modules
-RUN uname -m; find /lifeforge/node_modules/.pnpm -maxdepth 1 \( -iname '*sharp*' -o -iname '*libvips*' \) | cut -c1-200; true
+RUN cd /tmp && npm pack @img/sharp-linux-x64@0.33.5 --silent && D=/lifeforge/node_modules/.pnpm/sharp@0.33.5/node_modules/@img/sharp-linux-x64 && mkdir -p $D && tar -xzf /tmp/img-sharp-linux-x64-0.33.5.tgz -C $D --strip-components=1 && node -e "require('/lifeforge/node_modules/.pnpm/sharp@0.33.5/node_modules/sharp'); console.log('SHARP_OK')" 2>&1 | cut -c1-300
 ENV NODE_ENV=production
 EXPOSE 3636
 WORKDIR /lifeforge/apps/api
