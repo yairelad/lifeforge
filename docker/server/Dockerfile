@@ -11,4 +11,4 @@ RUN cd /tmp && npm pack @img/sharp-linux-x64@0.33.5 --silent && D=/lifeforge/nod
 ENV NODE_ENV=production
 EXPOSE 3636
 WORKDIR /lifeforge/apps/api
-CMD ["sh", "-c", "node dist/server.js 2>&1 | cut -c1-300; exit 1"]
+CMD ["sh", "-c", "node dist/server.js > /tmp/o.log 2>&1; echo EXIT=$?; grep -n -i -E 'error|cannot|failed|throw' /tmp/o.log | cut -c1-400 | head -30; tail -n 5 /tmp/o.log | cut -c1-400; exit 1"]
