@@ -10,4 +10,4 @@ RUN mkdir -p /lifeforge/modules
 ENV NODE_ENV=production
 EXPOSE 3636
 WORKDIR /lifeforge/apps/api
-CMD ["node", "dist/server.js"]
+CMD ["sh", "-c", "node dist/server.js 2>&1 | cut -c1-300; exit 1"]
