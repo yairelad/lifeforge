@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
-FROM node:22-alpine
-RUN apk add --no-cache git curl python3 make g++
+FROM node:22-bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends git curl ca-certificates python3 make g++ && rm -rf /var/lib/apt/lists/*
 RUN corepack enable
 WORKDIR /lifeforge
 COPY . .
